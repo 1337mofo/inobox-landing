@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Inobox â€” à¸ˆà¸±à¸”à¸à¸²à¸£à¸—à¸¸à¸à¸‚à¹‰à¸­à¸„à¸§à¸²à¸¡à¹ƒà¸™à¸—à¸µà¹ˆà¹€à¸”à¸µà¸¢à¸§. WhatsApp, LINE, Facebook, Instagram à¹à¸¥à¸°à¸­à¸µà¹€à¸¡à¸¥ à¹ƒà¸™à¸à¸¥à¹ˆà¸­à¸‡à¸‚à¹‰à¸­à¸„à¸§à¸²à¸¡à¹€à¸”à¸µà¸¢à¸§" />
+  <title>Inobox â€” à¸ˆà¸±à¸”à¸à¸²à¸£à¸—à¸¸à¸à¸‚à¹‰à¸­à¸„à¸§à¸²à¸¡à¹ƒà¸™à¸—à¸µà¹ˆà¹€à¸”à¸µà¸¢à¸§</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #0a0e1a;
+      --navy2:   #111827;
+      --navy3:   #1e293b;
+      --green:   #00d084;
+      --green2:  #00b873;
+      --green3:  #00ff9d22;
+      --text:    #e2e8f0;
+      --muted:   #94a3b8;
+      --card:    #141c2e;
+      --border:  #1e2d45;
+      --radius:  14px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--text);
+      font-family: 'Segoe UI', -apple-system, 'Noto Sans Thai', sans-serif;
+      line-height: 1.6;
+    }
+
+    /* â”€â”€ NAV â”€â”€ */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 100;
+      background: var(--navy);
+    }
+    .logo { font-size: 1.5rem; font-weight: 800; color: var(--green); letter-spacing: -0.5px; }
+    .logo span { color: var(--text); }
+    nav a {
+      color: var(--muted); text-decoration: none; font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--green); }
+    .nav-cta {
+      background: var(--green); color: #000 !important; font-weight: 700;
+      padding: 0.5rem 1.2rem; border-radius: 8px; font-size: 0.9rem;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--green2) !important; }
+
+    /* â”€â”€ HERO â”€â”€ */
+    .hero {
+      text-align: center;
+      padding: 5rem 1.5rem 4rem;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--green3);
+      color: var(--green);
+      border: 1px solid var(--green2);
+      padding: 0.3rem 1rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.05em;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      margin-bottom: 1rem;
+    }
+    .hero h1 .accent { color: var(--green); }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .channel-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-bottom: 2.5rem;
+    }
+    .pill {
+      background: var(--navy3);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .pill.soon { opacity: 0.5; }
+    .hero-cta {
+      display: inline-block;
+      background: var(--green);
+      color: #000;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 0.9rem 2.2rem;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .hero-cta:hover { background: var(--green2); transform: translateY(-1px); }
+    .hero-note { color: var(--muted); font-size: 0.8rem; margin-top: 0.7rem; }
+
+    /* â”€â”€ SECTION HEADERS â”€â”€ */
+    section { padding: 4rem 1.5rem; max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      text-align: center;
+      color: var(--green);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 800;
+      margin-bottom: 0.6rem;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 3rem;
+      font-size: 1rem;
+    }
+
+    /* â”€â”€ FEATURES â”€â”€ */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+    }
+    .feature-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+    .feature-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .feature-card p { font-size: 0.9rem; color: var(--muted); }
+
+    /* â”€â”€ PRICING â”€â”€ */
+    #pricing { background: none; }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .price-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .price-card:hover { border-color: var(--green); transform: translateY(-3px); }
+    .price-card.featured {
+      border-color: var(--green);
+      background: linear-gradient(135deg, #141c2e, #0d1f15);
+      position: relative;
+    }
+    .featured-badge {
+      position: absolute;
+      top: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--green);
+      color: #000;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+    }
+    .plan-name { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .plan-desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.5rem; }
+    .plan-price {
+      font-size: 2.4rem;
+      font-weight: 900;
+      letter-spacing: -1px;
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .plan-price sub { font-size: 1rem; font-weight: 400; color: var(--muted); vertical-align: middle; }
+    .plan-period { font-size: 0.8rem; color: var(--muted); margin-bottom: 1.5rem; }
+    .plan-features { list-style: none; flex: 1; margin-bottom: 1.8rem; }
+    .plan-features li {
+      font-size: 0.9rem;
+      padding: 0.35rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .plan-features li::before { content: "âœ“"; color: var(--green); font-weight: 700; flex-shrink: 0; }
+    .plan-btn {
+      display: block;
+      text-align: center;
+      padding: 0.85rem;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .plan-btn-outline {
+      border: 2px solid var(--green);
+      color: var(--green);
+    }
+    .plan-btn-outline:hover { background: var(--green); color: #000; }
+    .plan-btn-filled { background: var(--green); color: #000; }
+    .plan-btn-filled:hover { background: var(--green2); }
+    .price-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 1.5rem;
+    }
+
+    /* â”€â”€ CHANNELS â”€â”€ */
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+    }
+    .channel-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem 1rem;
+      text-align: center;
+      transition: border-color 0.2s;
+    }
+    .channel-card:not(.channel-soon):hover { border-color: var(--green); }
+    .channel-card.channel-soon { opacity: 0.45; }
+    .channel-icon { font-size: 2.2rem; margin-bottom: 0.5rem; }
+    .channel-name { font-size: 0.9rem; font-weight: 600; }
+    .channel-tag {
+      display: inline-block;
+      margin-top: 0.4rem;
+      font-size: 0.7rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .tag-live { background: #00d08422; color: var(--green); }
+    .tag-soon { background: #ffffff11; color: var(--muted); }
+
+    /* â”€â”€ FOOTER â”€â”€ */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--green); }
+
+    /* â”€â”€ MOBILE â”€â”€ */
+    @media (max-width: 600px) {
+      nav { padding: 0.9rem 1rem; gap: 0.8rem; }
+      .nav-links { display: none; }
+      .hero { padding: 3rem 1rem 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">ino<span>box</span></div>
+  <div class="nav-links" style="display:flex;gap:1.8rem;align-items:center;">
+    <a href="#features">à¸Ÿà¸µà¹€à¸ˆà¸­à¸£à¹Œ</a>
+    <a href="#channels">à¸Šà¹ˆà¸­à¸‡à¸—à¸²à¸‡</a>
+    <a href="#pricing">à¸£à¸²à¸„à¸²</a>
+    <a href="https://buy.stripe.com/00w9AT9Zt7gN1rC1WS5gc07" class="nav-cta">à¸—à¸”à¸¥à¸­à¸‡à¸Ÿà¸£à¸µ</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">ðŸ‡¹ðŸ‡­ Unified Inbox à¸ªà¸³à¸«à¸£à¸±à¸šà¸˜à¸¸à¸£à¸à¸´à¸ˆà¹„à¸—à¸¢</div>
+  <h1>à¸ˆà¸±à¸”à¸à¸²à¸£à¸—à¸¸à¸à¸‚à¹‰à¸­à¸„à¸§à¸²à¸¡<br/><span class="accent">à¹ƒà¸™à¸—à¸µà¹ˆà¹€à¸”à¸µà¸¢à¸§</span></h1>
+  <p class="hero-sub">WhatsApp Â· LINE Â· Facebook Â· Instagram Â· Email â€” all in one inbox.<br/>à¹„à¸¡à¹ˆà¸•à¹‰à¸­à¸‡à¸ªà¸¥à¸±à¸šà¹à¸­à¸›à¸­à¸µà¸à¸•à¹ˆà¸­à¹„à¸› à¸•à¸­à¸šà¸—à¸¸à¸à¸Šà¹ˆà¸­à¸‡à¸—à¸²à¸‡à¸ˆà¸²à¸à¸«à¸™à¹‰à¸²à¸ˆà¸­à¹€à¸”à¸µà¸¢à¸§</p>
+
+  <div class="channel-pills">
+    <span class="pill">ðŸ’¬ WhatsApp</span>
+    <span class="pill">ðŸŸ¢ LINE</span>
+    <span class="pill">ðŸ’™ Facebook</span>
+    <span class="pill">ðŸ“¸ Instagram</span>
+    <span class="pill">ðŸ“§ Email</span>
+    <span class="pill soon">ðŸ›’ Shopee ðŸ”œ</span>
+    <span class="pill soon">ðŸ›ï¸ Lazada ðŸ”œ</span>
+  </div>
+
+  <a href="https://buy.stripe.com/00w9AT9Zt7gN1rC1WS5gc07" class="hero-cta">à¸—à¸”à¸¥à¸­à¸‡à¹ƒà¸Šà¹‰à¸Ÿà¸£à¸µ 14 à¸§à¸±à¸™</a>
+  <p class="hero-note">à¹„à¸¡à¹ˆà¸•à¹‰à¸­à¸‡à¹ƒà¸Šà¹‰à¸šà¸±à¸•à¸£à¹€à¸„à¸£à¸”à¸´à¸• Â· à¸¢à¸à¹€à¸¥à¸´à¸à¹„à¸”à¹‰à¸—à¸¸à¸à¹€à¸¡à¸·à¹ˆà¸­</p>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <p class="section-label">à¸—à¸³à¹„à¸¡à¸•à¹‰à¸­à¸‡ Inobox</p>
+  <h2 class="section-title">à¸—à¸¸à¸à¸­à¸¢à¹ˆà¸²à¸‡à¸—à¸µà¹ˆà¸—à¸µà¸¡à¸„à¸¸à¸“à¸•à¹‰à¸­à¸‡à¸à¸²à¸£</h2>
+  <p class="section-sub">à¹€à¸„à¸£à¸·à¹ˆà¸­à¸‡à¸¡à¸·à¸­à¸„à¸£à¸šà¸„à¸£à¸±à¸™à¸ªà¸³à¸«à¸£à¸±à¸šà¸—à¸µà¸¡ Customer Support à¹à¸¥à¸° Sales à¹ƒà¸™à¸¢à¸¸à¸„à¸”à¸´à¸ˆà¸´à¸—à¸±à¸¥</p>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">ðŸ“¥</div>
+      <h3>Unified Inbox</h3>
+      <p>à¸£à¸§à¸¡à¸‚à¹‰à¸­à¸„à¸§à¸²à¸¡à¸ˆà¸²à¸à¸—à¸¸à¸à¸Šà¹ˆà¸­à¸‡à¸—à¸²à¸‡à¹„à¸§à¹‰à¹ƒà¸™à¸à¸¥à¹ˆà¸­à¸‡à¹€à¸”à¸µà¸¢à¸§ à¸¡à¸­à¸šà¸«à¸¡à¸²à¸¢à¸‡à¸²à¸™à¹ƒà¸«à¹‰à¸—à¸µà¸¡à¹„à¸”à¹‰à¸‡à¹ˆà¸²à¸¢à¸”à¸²à¸¢</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">ðŸ¤–</div>
+      <h3>AI Assist</h3>
+      <p>à¹ƒà¸«à¹‰ AI à¸Šà¹ˆà¸§à¸¢à¸£à¹ˆà¸²à¸‡à¸„à¸³à¸•à¸­à¸š à¸ˆà¸±à¸”à¸«à¸¡à¸§à¸”à¸«à¸¡à¸¹à¹ˆà¸›à¸±à¸à¸«à¸² à¹à¸¥à¸°à¸•à¸­à¸šà¸„à¸³à¸–à¸²à¸¡ FAQ à¹‚à¸”à¸¢à¸­à¸±à¸•à¹‚à¸™à¸¡à¸±à¸•à¸´</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">ðŸ‘¥</div>
+      <h3>Team Collaboration</h3>
+      <p>à¹à¸—à¹‡à¸à¹€à¸žà¸·à¹ˆà¸­à¸™à¸£à¹ˆà¸§à¸¡à¸—à¸µà¸¡ à¹‚à¸™à¹‰à¸•à¸ à¸²à¸¢à¹ƒà¸™ à¹à¸¥à¸°à¸”à¸¹à¸ªà¸–à¸´à¸•à¸´ Performance à¸‚à¸­à¸‡à¹à¸•à¹ˆà¸¥à¸°à¸„à¸™</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">ðŸ“Š</div>
+      <h3>Reports & Analytics</h3>
+      <p>à¸§à¸´à¹€à¸„à¸£à¸²à¸°à¸«à¹Œà¸¢à¸­à¸”à¸‚à¹‰à¸­à¸„à¸§à¸²à¸¡ à¹€à¸§à¸¥à¸²à¸•à¸­à¸šà¸ªà¸™à¸­à¸‡ à¹à¸¥à¸° CSAT Score à¹à¸šà¸š Real-time</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">ðŸ”</div>
+      <h3>Automation</h3>
+      <p>à¸•à¸±à¹‰à¸‡à¸à¸Žà¸­à¸±à¸•à¹‚à¸™à¸¡à¸±à¸•à¸´ à¹€à¸Šà¹ˆà¸™ Auto-assign, Auto-reply à¸™à¸­à¸à¹€à¸§à¸¥à¸²à¸—à¸³à¸à¸²à¸£ à¹à¸¥à¸° SLA alerts</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">ðŸ”Œ</div>
+      <h3>API & Webhooks</h3>
+      <p>à¹€à¸Šà¸·à¹ˆà¸­à¸¡à¸•à¹ˆà¸­à¸à¸±à¸š CRM, ERP, à¸«à¸£à¸·à¸­à¸£à¸°à¸šà¸šà¸‚à¸­à¸‡à¸„à¸¸à¸“à¸œà¹ˆà¸²à¸™ REST API à¹à¸¥à¸° Webhook à¸—à¸µà¹ˆà¸¢à¸·à¸”à¸«à¸¢à¸¸à¹ˆà¸™</p>
+    </div>
+  </div>
+</section>
+
+<!-- CHANNELS -->
+<section id="channels" style="background: var(--navy2); max-width: 100%; padding: 4rem 1.5rem;">
+  <div style="max-width:1100px;margin:0 auto;">
+    <p class="section-label">à¸Šà¹ˆà¸­à¸‡à¸—à¸²à¸‡à¸—à¸µà¹ˆà¸£à¸­à¸‡à¸£à¸±à¸š</p>
+    <h2 class="section-title">à¸„à¸£à¸šà¸—à¸¸à¸à¸Šà¹ˆà¸­à¸‡à¸—à¸²à¸‡à¸—à¸µà¹ˆà¸¥à¸¹à¸à¸„à¹‰à¸²à¹ƒà¸Šà¹‰</h2>
+    <p class="section-sub">à¹€à¸›à¸´à¸”à¹ƒà¸Šà¹‰à¸‡à¸²à¸™à¹€à¸žà¸´à¹ˆà¸¡à¹„à¸”à¹‰à¸—à¸¸à¸à¹€à¸¡à¸·à¹ˆà¸­ à¹„à¸¡à¹ˆà¸ˆà¸³à¸à¸±à¸”à¸ˆà¸³à¸™à¸§à¸™ Inbox</p>
+    <div class="channels-grid">
+      <div class="channel-card">
+        <div class="channel-icon">ðŸ’¬</div>
+        <div class="channel-name">WhatsApp</div>
+        <span class="channel-tag tag-live">âœ“ Live</span>
+      </div>
+      <div class="channel-card">
+        <div class="channel-icon">ðŸŸ¢</div>
+        <div class="channel-name">LINE</div>
+        <span class="channel-tag tag-live">âœ“ Live</span>
+      </div>
+      <div class="channel-card">
+        <div class="channel-icon">ðŸ’™</div>
+        <div class="channel-name">Facebook</div>
+        <span class="channel-tag tag-live">âœ“ Live</span>
+      </div>
+      <div class="channel-card">
+        <div class="channel-icon">ðŸ“¸</div>
+        <div class="channel-name">Instagram</div>
+        <span class="channel-tag tag-live">âœ“ Live</span>
+      </div>
+      <div class="channel-card">
+        <div class="channel-icon">ðŸ“§</div>
+        <div class="channel-name">Email</div>
+        <span class="channel-tag tag-live">âœ“ Live</span>
+      </div>
+      <div class="channel-card">
+        <div class="channel-icon">ðŸ’¬</div>
+        <div class="channel-name">Live Chat</div>
+        <span class="channel-tag tag-live">âœ“ Live</span>
+      </div>
+      <div class="channel-card channel-soon">
+        <div class="channel-icon">ðŸ›’</div>
+        <div class="channel-name">Shopee</div>
+        <span class="channel-tag tag-soon">ðŸ”œ à¹€à¸£à¹‡à¸§à¹† à¸™à¸µà¹‰</span>
+      </div>
+      <div class="channel-card channel-soon">
+        <div class="channel-icon">ðŸ›ï¸</div>
+        <div class="channel-name">Lazada</div>
+        <span class="channel-tag tag-soon">ðŸ”œ à¹€à¸£à¹‡à¸§à¹† à¸™à¸µà¹‰</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <p class="section-label">à¹à¸žà¹‡à¸à¹€à¸à¸ˆ</p>
+  <h2 class="section-title">à¸£à¸²à¸„à¸²à¹‚à¸›à¸£à¹ˆà¸‡à¹ƒà¸ª à¹„à¸¡à¹ˆà¸¡à¸µà¸„à¹ˆà¸²à¸‹à¹ˆà¸­à¸™</h2>
+  <p class="section-sub">à¸—à¸”à¸¥à¸­à¸‡à¹ƒà¸Šà¹‰à¸Ÿà¸£à¸µ 14 à¸§à¸±à¸™ Â· à¹„à¸¡à¹ˆà¸•à¹‰à¸­à¸‡à¸œà¸¹à¸à¸šà¸±à¸•à¸£ Â· à¸¢à¸à¹€à¸¥à¸´à¸à¹„à¸”à¹‰à¸—à¸¸à¸à¹€à¸¡à¸·à¹ˆà¸­</p>
+  <div class="pricing-grid">
+
+    <!-- STARTER -->
+    <div class="price-card">
+      <div class="plan-name">Starter</div>
+      <div class="plan-desc">à¹€à¸«à¸¡à¸²à¸°à¸ªà¸³à¸«à¸£à¸±à¸šà¸˜à¸¸à¸£à¸à¸´à¸ˆà¸‚à¸™à¸²à¸”à¹€à¸¥à¹‡à¸</div>
+      <div class="plan-price">à¸¿990<sub>/à¹€à¸”à¸·à¸­à¸™</sub></div>
+      <div class="plan-period">à¸£à¸§à¸¡ VAT Â· à¸Šà¸³à¸£à¸°à¸£à¸²à¸¢à¹€à¸”à¸·à¸­à¸™</div>
+      <ul class="plan-features">
+        <li>3 Agent Seats</li>
+        <li>5 Inboxes</li>
+        <li>1,000 à¸à¸²à¸£à¸ªà¸™à¸—à¸™à¸²/à¹€à¸”à¸·à¸­à¸™</li>
+        <li>Email &amp; Chat Support</li>
+        <li>Basic Reports</li>
+      </ul>
+      <a href="https://buy.stripe.com/00w9AT9Zt7gN1rC1WS5gc07" class="plan-btn plan-btn-outline">à¹€à¸£à¸´à¹ˆà¸¡à¸•à¹‰à¸™à¸Ÿà¸£à¸µ 14 à¸§à¸±à¸™</a>
+    </div>
+
+    <!-- GROWTH (FEATURED) -->
+    <div class="price-card featured">
+      <div class="featured-badge">ðŸ”¥ à¸¢à¸­à¸”à¸™à¸´à¸¢à¸¡</div>
+      <div class="plan-name">Growth</div>
+      <div class="plan-desc">à¹€à¸«à¸¡à¸²à¸°à¸ªà¸³à¸«à¸£à¸±à¸šà¸˜à¸¸à¸£à¸à¸´à¸ˆà¸—à¸µà¹ˆà¸à¸³à¸¥à¸±à¸‡à¹€à¸•à¸´à¸šà¹‚à¸•</div>
+      <div class="plan-price">à¸¿1,990<sub>/à¹€à¸”à¸·à¸­à¸™</sub></div>
+      <div class="plan-period">à¸£à¸§à¸¡ VAT Â· à¸Šà¸³à¸£à¸°à¸£à¸²à¸¢à¹€à¸”à¸·à¸­à¸™</div>
+      <ul class="plan-features">
+        <li>10 Agent Seats</li>
+        <li>15 Inboxes</li>
+        <li>5,000 à¸à¸²à¸£à¸ªà¸™à¸—à¸™à¸²/à¹€à¸”à¸·à¸­à¸™</li>
+        <li>AI Assist</li>
+        <li>Advanced Reports</li>
+        <li>Automation Rules</li>
+        <li>Priority Support</li>
+      </ul>
+      <a href="https://buy.stripe.com/4gM5kD1sX1WtgmweJE5gc08" class="plan-btn plan-btn-filled">à¹€à¸£à¸´à¹ˆà¸¡à¸•à¹‰à¸™à¸Ÿà¸£à¸µ 14 à¸§à¸±à¸™</a>
+    </div>
+
+    <!-- BUSINESS -->
+    <div class="price-card">
+      <div class="plan-name">Business</div>
+      <div class="plan-desc">à¸ªà¸³à¸«à¸£à¸±à¸šà¸­à¸‡à¸„à¹Œà¸à¸£à¸—à¸µà¹ˆà¸•à¹‰à¸­à¸‡à¸à¸²à¸£à¸—à¸¸à¸à¸­à¸¢à¹ˆà¸²à¸‡</div>
+      <div class="plan-price">à¸¿2,990<sub>/à¹€à¸”à¸·à¸­à¸™</sub></div>
+      <div class="plan-period">à¸£à¸§à¸¡ VAT Â· à¸Šà¸³à¸£à¸°à¸£à¸²à¸¢à¹€à¸”à¸·à¸­à¸™</div>
+      <ul class="plan-features">
+        <li>Unlimited Agents</li>
+        <li>Unlimited Inboxes</li>
+        <li>à¹„à¸¡à¹ˆà¸ˆà¸³à¸à¸±à¸”à¸ˆà¸³à¸™à¸§à¸™à¸à¸²à¸£à¸ªà¸™à¸—à¸™à¸²</li>
+        <li>AI Assist + Custom Bots</li>
+        <li>Custom Reports &amp; SLA</li>
+        <li>SSO / SAML</li>
+        <li>Dedicated Support</li>
+      </ul>
+      <a href="https://buy.stripe.com/5kQ8wP2x19oVfis30W5gc09" class="plan-btn plan-btn-outline">à¹€à¸£à¸´à¹ˆà¸¡à¸•à¹‰à¸™à¸Ÿà¸£à¸µ 14 à¸§à¸±à¸™</a>
+    </div>
+
+  </div>
+  <p class="price-note">ðŸ’³ à¸£à¸­à¸‡à¸£à¸±à¸šà¸šà¸±à¸•à¸£à¹€à¸„à¸£à¸”à¸´à¸•/à¹€à¸”à¸šà¸´à¸• à¸—à¸¸à¸à¸˜à¸™à¸²à¸„à¸²à¸£ Â· à¸Šà¸³à¸£à¸°à¸œà¹ˆà¸²à¸™ Stripe Â· à¸›à¸¥à¸­à¸”à¸ à¸±à¸¢ 100%</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p style="font-size:1.2rem;font-weight:800;color:var(--green);margin-bottom:0.5rem;">inobox</p>
+  <p style="margin-bottom:1rem;">à¸ˆà¸±à¸”à¸à¸²à¸£à¸—à¸¸à¸à¸‚à¹‰à¸­à¸„à¸§à¸²à¸¡à¹ƒà¸™à¸—à¸µà¹ˆà¹€à¸”à¸µà¸¢à¸§ à¸ªà¸³à¸«à¸£à¸±à¸šà¸˜à¸¸à¸£à¸à¸´à¸ˆà¹„à¸—à¸¢</p>
+  <p>
+    <a href="mailto:hello@inobox.app">hello@inobox.app</a>
+    &nbsp;Â·&nbsp;
+    <a href="#pricing">à¸£à¸²à¸„à¸²</a>
+    &nbsp;Â·&nbsp;
+    <a href="#">à¸™à¹‚à¸¢à¸šà¸²à¸¢à¸„à¸§à¸²à¸¡à¹€à¸›à¹‡à¸™à¸ªà¹ˆà¸§à¸™à¸•à¸±à¸§</a>
+    &nbsp;Â·&nbsp;
+    <a href="#">à¹€à¸‡à¸·à¹ˆà¸­à¸™à¹„à¸‚à¸à¸²à¸£à¹ƒà¸Šà¹‰à¸‡à¸²à¸™</a>
+  </p>
+  <p style="margin-top:1rem;font-size:0.75rem;color:#475569;">Â© 2026 Inobox. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
